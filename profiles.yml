@@ -1,0 +1,9 @@
+nyc_taxi:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: >-
+        C:\Users\hashe\Downloads\Compressed\Projects\nyc-taxi-dbt-main\nyc_taxi_dev.duckdb
+      schema: main
+      threads: 4
