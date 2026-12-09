@@ -43,13 +43,13 @@ You can query the production DuckDB warehouse directly over HTTPS without downlo
 ### Using DuckDB SQL
 ```sql
 install httpfs; load httpfs;
-attach '[https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb](https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb)' as taxi (read_only);
+attach 'https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb' as taxi (read_only);
 select * from taxi.main.top_pickup_zones;
 ```
 
 ### Using Rosetta Studio's Python Environment (Windows PowerShell)
 ```powershell
-& "$env:APPDATA\rosetta-dbt-studio\venv\Scripts\python.exe" -c "import duckdb; con = duckdb.connect(); con.execute('''install httpfs; load httpfs; attach '[https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb](https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb)' as taxi (read_only);'''); con.sql('select * from taxi.main.top_pickup_zones').show()"
+& "$env:APPDATA\rosetta-dbt-studio\venv\Scripts\python.exe" -c "import duckdb; con = duckdb.connect(); con.execute('''install httpfs; load httpfs; attach 'https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb' as taxi (read_only);'''); con.sql('select * from taxi.main.top_pickup_zones').show()"
 ```
 
 The published `prod.duckdb` file contains `raw.green_trips`, the `taxi_zone_lookup` seed, the `trips` view, and all three mart tables under `main`.
