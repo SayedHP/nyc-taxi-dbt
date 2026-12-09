@@ -21,7 +21,7 @@ for month in range(1, 13):
     with urllib.request.urlopen(request) as response:
         target.write_bytes(response.read())
 
-con = duckdb.connect(os.environ["DUCKDB_PATH"])
+con = duckdb.connect(os.getenv("DUCKDB_PATH", "nyc_taxi_dev.duckdb"))
 con.execute("create schema if not exists raw")
 con.execute("create or replace table raw.green_trips as "
             "select * from read_parquet('data/raw/green_tripdata_2025-*.parquet', union_by_name = true)")

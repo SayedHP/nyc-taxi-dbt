@@ -3,7 +3,6 @@ nyc_taxi:
   outputs:
     dev:
       type: duckdb
-      path: >-
-        C:\Users\hashe\Downloads\Compressed\Projects\nyc-taxi-dbt-main\nyc_taxi_dev.duckdb
+      path: "{{ env_var('DUCKDB_DEV_PATH', 'nyc_taxi_dev.duckdb') }}"
       schema: main
       threads: 4
