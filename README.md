@@ -22,7 +22,7 @@ In the DuckDB CLI or any DuckDB client:
 
 ```sql
 install httpfs; load httpfs;
-attach 'https://github.com/Nuri1977/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb' as taxi (read_only);
+attach 'https://github.com/SayedHP/nyc-taxi-dbt/releases/download/warehouse/prod.duckdb' as taxi (read_only);
 select * from taxi.main.top_pickup_zones;
 ```
 
@@ -46,4 +46,4 @@ dbt build --profiles-dir ci
 
 NYC Taxi & Limousine Commission trip records: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
 
-Course: dbt + DuckDB in Rosetta DBT Studio. One commit per lesson.
+dbt + DuckDB in Rosetta DBT Studio.
